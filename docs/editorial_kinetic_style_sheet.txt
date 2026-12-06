@@ -1,0 +1,184 @@
+================================================================================
+EDITORIAL KINETIC TYPOGRAPHY & MOTION GRAPHICS STYLE SHEET
+Project: AI Video Studio // Episode Series
+Resolution: 960x540 (16:9 Landscape) | Framerate: 30 FPS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. CORE MANDATES & GOVERNING DESIGN RULES
+--------------------------------------------------------------------------------
+
+RULE A: ELIMINATE LITERAL REDUNDANCY (THE VISUAL COUNTERPOINT RULE)
+- NEVER repeat or echo physical on-screen text verbatim.
+  If the notebook says "AI-PROOF JOBS", kinetic typography must NEVER say
+  "AI-PROOF JOBS". If the laptop shows "pricing.service.ts", typography must
+  NEVER transcribe the file name. If a pencil is writing "EPISODE 01", typography
+  must NEVER scream "EPISODE 01".
+- The purpose of kinetic typography is COUNTERPOINT, not transcription.
+  Typography must deliver the emotional subtext, conceptual contrast, punchline,
+  or architectural metaphor that comments ON the footage (e.g., notebook crosses
+  out "AI-PROOF JOBS" -> typography stamps "MYTH #01 // DEAD END").
+- Let the camera and handwriting do their job; let typography provide the
+  director's commentary.
+
+RULE B: NEVER FULLY HIDE THE BASE FOOTAGE (NON-DESTRUCTIVE PARTIAL LAYERING)
+- NEVER drop a 100% opaque full-canvas solid color-block cutaway (#3B131E or
+  #F5F2EB solid full-frame rectangles) that obliterates the underlying video.
+- The base video (physical POV, analog desk, notebook, hands, IDE code) must
+  breathe and remain visible at all times.
+- MAXIMUM SCREEN COVERAGE BUDGET: 35% to 45% of total screen area at peak motion.
+- Permitted layer archetypes:
+  1. Perimeter Framing: Corners and top/bottom edges, leaving the center clear.
+  2. Side-Third Translucent Panels: Partial left-edge or right-edge frosted
+     glass strips (e.g., width 340px, rgba(15, 17, 21, 0.82), backdrop-filter blur).
+  3. Floating Mixed-Media Cutout Badges: Tactile paper cards floating in the
+     margins with 3px solid white borders and deep shadows.
+  4. Kinetic Vector Pointers: Hand-drawn SVG arrows, brackets, and scribbles
+     that guide the viewer's gaze toward the physical action on screen.
+
+--------------------------------------------------------------------------------
+2. CANVAS ARCHITECTURE & SAFE ZONES (960x540)
+--------------------------------------------------------------------------------
+- Viewport Dimensions: 960px width by 540px height (16:9 aspect ratio).
+- Center Focal Safe Box: x in [260, 700], y in [100, 440].
+  Reserved for physical notebook handwriting, pen action, and primary code lines.
+  Motion graphics must NEVER obstruct this central region unless a temporary
+  slanted vector pointer (arrow/bracket) frames it.
+- Left-Third Margin Zone: x in [0, 360], y in [0, 540].
+  Reserved for side-drawer panels, vertical status badges, and lead-in text.
+- Right-Third Margin Zone: x in [560, 960], y in [0, 540].
+  Reserved for impact metric cards, latency warning badges, and counterpoint stamps.
+- Top / Bottom Perimeter: y in [0, 80] and y in [460, 540].
+  Reserved for minimal HUD indicators (REC dots, timecodes, index tags).
+
+--------------------------------------------------------------------------------
+3. TYPOGRAPHY SYSTEM & CONTRAST PAIRING
+--------------------------------------------------------------------------------
+Combine contrasting font archetypes inside every beat for editorial friction:
+
+1. HERO DISPLAY SANS (Heavy Condensed / Geometric):
+   - Primary: 'Space Grotesk' (900 wght, tracking -0.04em, line-height 0.95).
+   - Fallbacks: 'Impact', 'Trebuchet MS', 'Arial Black', sans-serif.
+   - Role: High-impact hero words ("CHEAP", "3 HOURS", "YOUR SKILL", "LOG // 001").
+   - Size Range: 60px – 108px.
+
+2. EDITORIAL SERIF & ITALIC (Graceful / Literary Contrast):
+   - Primary: 'Playfair Display' (Italic, 600–700 wght, tracking -0.01em).
+   - Fallbacks: 'Instrument Serif', 'Georgia', 'Times New Roman', serif.
+   - Role: Narrative lead-in, predicates, and thoughtful reflections
+     ("Myth #01 //", "Context is", "to unbreak.", "Leverage.", "The AI-Safe Series").
+   - Size Range: 28px – 48px.
+
+3. RAW MARKER & HANDWRITING (Human Analog Notes):
+   - Primary: 'Caveat' (700 wght, cursive).
+   - Fallbacks: 'Permanent Marker', 'Brush Script MT', cursive.
+   - Role: Cynical footnotes, whispered truths, hand annotations
+     ("(the trivial step)", "// real systems bite back", "← leverage, not replacement").
+   - Size Range: 18px – 28px. Always rotated by -2deg to -4deg.
+
+4. MONOSPACE TERMINAL / HUD (Technical Reality):
+   - Primary: 'JetBrains Mono' (700–900 wght).
+   - Fallbacks: 'Fira Code', 'Liberation Mono', 'DejaVu Sans Mono', monospace.
+   - Role: Environment status indicators, timecodes, tech tags
+     ("[PROD_ENV: LIVE]", "3 SEC", "REC [27.72s]").
+   - Size Range: 12px – 22px. Tracked uppercase (letter-spacing 0.08em – 0.15em).
+
+--------------------------------------------------------------------------------
+4. MOTION PHYSICS & ANALOG CRAFT
+--------------------------------------------------------------------------------
+- Snappy Hero Slam:
+  spring({ damping: 11, stiffness: 280, mass: 0.5 })
+  Produces rapid scale(1.55 -> 1.0) impact with instant settle.
+- Snappy Reveal / Slide:
+  spring({ damping: 14, stiffness: 240, mass: 0.6 })
+  Smooth, non-linear directional entrance (translateX / translateY).
+- 3–4 FPS Stepped Stop-Motion Wobble:
+  Real paper cutouts wobble at film camera rates, not 60fps digital floats.
+  Use Math.floor(frame / 4) step cadence cycling through subtle rotation (-2.5deg
+  to +2.4deg) and micro-translation (-2px to +3px).
+- Compositor-Only Transforms:
+  Only animate translate3d, scale, rotate, and opacity. Never animate layout
+  properties (top/left/width/height/margin/padding) during frame playback.
+
+--------------------------------------------------------------------------------
+5. COLOR PALETTE & MIXED-MEDIA TOKENS
+--------------------------------------------------------------------------------
+- Warm Off-White Paper: #F5F2EB (cutout borders, paper sheets)
+- Inverted Paper Cream: #F5F0E6 (stamp backgrounds)
+- Midnight Deep Charcoal: #0F1115 (panel backdrops, ink text)
+- Aggressive Crimson: #FF3B30 (dead end badges, alerts, slashes)
+- Cyber Yellow / Gold: #FFD60A (hero highlights, metrics, status text)
+- Engineering Emerald: #2EA043 (live environment, success states)
+- Paper-Cut Border: 3px solid #F5F2EB with drop-shadow(0 12px 30px rgba(0,0,0,0.65)).
+- Frosted Glass Panel: rgba(15, 17, 21, 0.82) with backdrop-filter: blur(12px).
+- Render & Encoding Standard:
+  * Codec: H.264 (remotion.config.ts)
+  * Rate Control: Constant Rate Factor (CRF) 16 for high-bitrate archival quality
+  * Pixel Format: yuv420p for universal web and mobile player compatibility
+
+--------------------------------------------------------------------------------
+6. DIRECTORY STRUCTURE & MEDIA REPOSITORY CONVENTIONS
+--------------------------------------------------------------------------------
+- Base Videos: public/episodes/ep0X-base.mp4 (never pollute public/ root).
+- Shared SFX & Textures: public/assets/ (e.g., pop.wav).
+- Data Configs: src/data/ep0X.ts (typed EpisodeConfig objects).
+- Templates: src/data/ep02.template.ts (scaffold for new episodes).
+- Motion Engine: src/compositions/EditorialKineticVideo.tsx (universal runner).
+- Root Compositions: src/Root.tsx (registers Episode01, Episode02, etc.).
+
+--------------------------------------------------------------------------------
+7. REFERENCE BEAT SHEET (EPISODE 01 SPECIFICATION)
+--------------------------------------------------------------------------------
+Beat 1 (0.0s – 4.8s / Frames 0–144):
+- Video Focal: Red pen crossing out "AI-PROOF JOBS" in notebook.
+- Overlay: Top-left slanted stamp "MYTH #01 //" + tilted "✕ DEAD END" badge.
+  Animated curved red arrow points from badge down to notebook crossing action.
+  Center notebook remains 100% unobstructed.
+
+Beat 2 (5.0s – 11.8s / Frames 150–354):
+- Video Focal: Scrolling code editor (pricing.service.ts) on laptop.
+- Overlay: Left-third frosted panel (width: 340px, rgba 82% opacity).
+  Stack: [PROD_ENV: LIVE] -> "SYNTAX IS CHEAP" -> "Context is EXPENSIVE" stamp.
+  Right 620px of code editor is 100% visible.
+
+Beat 3 (12.0s – 16.2s / Frames 360–486):
+- Video Focal: Notebook shows "AI = Fast / 2 AM CRASH?".
+- Overlay: Notebook is 100% clear. Right side (x: 580px) floating cutout cards:
+  1. Top-Right: "3 SEC TO GENERATE" (yellow/mono).
+  2. Bottom-Right: "3 HOURS to unbreak." (crimson) with animated red EKG latency line.
+
+Beat 4 (16.5s – 22.0s / Frames 495–660):
+- Video Focal: Desk glasses, desk mat, and monitor bottom.
+- Overlay: Diagonal equation cluster using darker upper screen area:
+  "YOUR SKILL" (bold white) + hand-drawn "×" + "Leverage." (warm cream Playfair)
+  with animated red brush underline + "[AI = AMPLIFIER, NOT ARCHITECT]" chip.
+
+Beat 5 (22.2s – 27.72s / Frames 666–832):
+- Video Focal: Pencil literally writing "EPISODE 01" in notebook.
+- Overlay: Center notebook is 100% unobstructed. Top-right frosted index tag:
+  REC [27.72s] pulse + "LOG // 001" + "The AI-Safe Series" + animated hand-drawn
+  corner bracket framing the notebook action.
+
+--------------------------------------------------------------------------------
+8. MULTI-LAYER AUDIO DESIGN & GAIN STAGING SPECIFICATION
+--------------------------------------------------------------------------------
+Layer 1: Master Video Voiceover (Locked at 1.0 Volume):
+- Carried frame-accurately via <OffthreadVideo volume={1} />.
+- Voiceover frequencies (300Hz - 3.5kHz) must NEVER be ducked, masked, or clipped.
+
+Layer 2: Ambient Room-Tone Hum Bed (Subtle 0.025 Volume):
+- Asset: public/assets/room-tone.wav (warm, deeply filtered low-end hum < 250Hz).
+- Spans the entire composition (832 frames) with a 15-frame fade-in and
+  20-frame fade-out. Sits quietly underneath the voiceover to provide natural acoustic warmth.
+
+Layer 3: Subtle Sub-Bass & Filtered Cinematic Cues (Ultra-Low 0.035 - 0.048):
+- All cartoonish/synthetic foley (harsh marker scratches, high pops, fake scribbles)
+  is strictly prohibited. All SFX are low-pass filtered below 800Hz with soft envelopes:
+  * 0.0s: public/assets/sub-thud.wav (volume: 0.045) - Deep 60Hz->38Hz sub-bass pulse (entrance)
+  * 5.0s: public/assets/soft-air.wav (volume: 0.040) - Muffled pink-noise air breath (panel slide)
+  * 12.0s: public/assets/sub-thud.wav (volume: 0.048) - Deep sub-bass pulse (Sev-1 card slam)
+  * 16.5s: public/assets/soft-air.wav (volume: 0.040) - Muffled pink-noise air breath (equation reveal)
+  * 22.2s: public/assets/micro-tick.wav (volume: 0.038) - Muted mechanical tactile click (LOG lockup)
+- Final Silence Clamp: All audio (room tone + SFX) is hard-clamped to 0 volume on
+  the final 3 frames (829-832) to ensure a clean boundary without audio spill.
+================================================================================

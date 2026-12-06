@@ -11,3 +11,8 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// High-Bitrate Cinematic H.264 Render Configuration
+Config.setCodec("h264");
+Config.setCrf(16);
+Config.setPixelFormat("yuv420p");
